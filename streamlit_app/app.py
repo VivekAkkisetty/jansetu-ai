@@ -290,9 +290,9 @@ picked = map_component()(
     key="map3d",
     data={
         "selected": st.session_state.get("map_state"),
-        "threeUrl": "/app/static/vendor/three/three.module.js",
-        "controlsUrl": "/app/static/vendor/three/OrbitControls.js",
-        "mapUrl": "/app/static/map/ap_ts_districts.json",
+        "threeUrl": "app/static/vendor/three/three.module.js",
+        "controlsUrl": "app/static/vendor/three/OrbitControls.js",
+        "mapUrl": "app/static/map/ap_ts_districts.json",
     },
     default={"state": None},
     on_state_change=lambda: None,

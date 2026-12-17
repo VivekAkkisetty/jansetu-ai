@@ -69,7 +69,9 @@ export default function (component) {
     let THREE, OrbitControls, map;
     try {
       // Component code runs from a blob: URL, so resolve paths against the page address.
-      const abs = (p) => new URL(p, window.location.href).href;
+      // Relative to the app's own path: "/" locally, "/~/+/" on Streamlit Community Cloud.
+      const base = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+      const abs = (p) => new URL(p, base).href;
       THREE = await import(abs(data.threeUrl));
       ({ OrbitControls } = await import(abs(data.controlsUrl)));
       map = await (await fetch(abs(data.mapUrl))).json();
