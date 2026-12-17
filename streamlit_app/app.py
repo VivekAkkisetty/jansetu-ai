@@ -13,6 +13,7 @@ from __future__ import annotations
 import html
 import sys
 import time
+import traceback
 from datetime import date
 from pathlib import Path
 
@@ -129,6 +130,14 @@ def ask(question: str) -> None:
         st.session_state.pending = question
 
 
+def log_failure(exc: Exception) -> None:
+    """Server log gets the error type and where it happened: no message text, which could
+    hold the user's question or an API response, and no secrets."""
+    tb = traceback.extract_tb(exc.__traceback__)
+    where = f"{Path(tb[-1].filename).name}:{tb[-1].lineno}" if tb else "unknown"
+    print(f"answer failed: {type(exc).__name__} at {where}", file=sys.stderr, flush=True)
+
+
 def answer_pending() -> None:
     question = st.session_state.pop("pending")
     focus = st.session_state.get("focus")
@@ -140,7 +149,8 @@ def answer_pending() -> None:
         st.session_state.messages.append({"role": "assistant", "result": result})
     except ValueError as exc:  # input validation
         st.session_state.messages.append({"role": "error", "content": str(exc)})
-    except Exception:  # never show stack traces or secrets to users
+    except Exception as exc:  # never show stack traces or secrets to users
+        log_failure(exc)
         st.session_state.messages.append(
             {"role": "error", "content": "The answer service did not respond. Ask again in a minute."}
         )
