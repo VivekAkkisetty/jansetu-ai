@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import chromadb
 
@@ -17,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[3]
 CHROMA_DIR = ROOT / ".chroma"  # gitignored
 CHUNKS_DIR = ROOT / "data" / "processed" / "chunks"
 COLLECTION = "jansetu_naive_v1"
+
+if TYPE_CHECKING:
+    from backend.retrieval.filters import RetrievalFilter
 
 
 def _collection(path: Path = CHROMA_DIR):
@@ -62,13 +66,11 @@ def build_index(chunks: list[dict], path: Path = CHROMA_DIR) -> int:
 
 
 def search(
-    question: str, k: int = 5, path: Path = CHROMA_DIR, scheme_ids: list[str] | None = None
+    question: str, k: int = 5, path: Path = CHROMA_DIR, flt: "RetrievalFilter | None" = None
 ) -> list[dict]:
-    """Vector similarity search, optionally only within the given schemes' chunks."""
+    """Vector similarity search. flt (backend.retrieval.filters) limits which chunks qualify."""
     col = _collection(path)
-    where = None
-    if scheme_ids:
-        where = {"scheme_id": scheme_ids[0]} if len(scheme_ids) == 1 else {"scheme_id": {"$in": scheme_ids}}
+    where = flt.chroma_where() if flt is not None else None
     res = col.query(query_embeddings=[embed_query(question)], n_results=k, where=where)
     hits = []
     for cid, doc, meta, dist in zip(

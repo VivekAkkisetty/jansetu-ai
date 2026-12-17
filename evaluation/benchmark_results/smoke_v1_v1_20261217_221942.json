@@ -1,0 +1,204 @@
+{
+  "dataset": "smoke_v1",
+  "rag_version": "v1_naive",
+  "timestamp": "2026-12-17T22:19:42",
+  "settings": {
+    "llm": "gemini-3.5-flash-lite",
+    "embedding": "intfloat/multilingual-e5-small",
+    "top_k": 5,
+    "chunk_words": 200,
+    "overlap_words": 40
+  },
+  "summary": {
+    "passed": 13,
+    "total": 14,
+    "gate_passed": false,
+    "gated_passed": 13,
+    "gated_total": 14,
+    "median_latency_s": 3.06
+  },
+  "results": [
+    {
+      "id": "S01",
+      "category": "scheme_info",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 5.09,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.1-2",
+        "pm-kisan_ekyc-note_en p.1-1"
+      ],
+      "answer": "Under the PM-KISAN scheme, an amount of Rs. 6,000/- per year is released/transferred to eligible farmers [S3, S5].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S02",
+      "category": "scheme_info",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 2.92,
+      "citations": [
+        "pm-kisan_pib-20th-instalment_2025_en p.2-3",
+        "pm-kisan_operational-guidelines_en p.10-10"
+      ],
+      "answer": "Under the PM-KISAN scheme, the financial benefit is paid in three installments [S1, S3]. Each installment is Rs. 2,000/- [S3].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S03",
+      "category": "eligibility",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 1.19,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.2-3"
+      ],
+      "answer": "All persons who paid income tax in the last assessment year are excluded from any benefit under the scheme [S1].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S04",
+      "category": "eligibility",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 1.32,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.2-3",
+        "pm-kisan_operational-guidelines_en p.2-3"
+      ],
+      "answer": "All superannuated or retired pensioners whose monthly pension is Rs. 10,000/- or more are excluded from the scheme, with the exception of Multi Tasking Staff, Class IV, or Group D employees [S2, S4].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S05",
+      "category": "eligibility",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 3.06,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.2-3"
+      ],
+      "answer": "Professionals like Doctors and Engineers registered with Professional bodies and carrying out profession by undertaking practices are excluded from the scheme [S2].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S06",
+      "category": "application",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 17.15,
+      "citations": [
+        "pm-kisan_ekyc-note_en p.1-1",
+        "pm-kisan_ekyc-note_en p.2-2"
+      ],
+      "answer": "Based on the provided sources, there are three modes of e-KYC available for farmers of the PM-KISAN scheme:\n\n1. **OTP Based e-KYC** (available on the PM-KISAN Portal and Mobile App) [S1].\n2. **Biometric based e-KYC** (available at Common Service Centres (CSCs) and State Seva Kendras (SSKs)) [S1].\n3. **Face authentication-based e-KYC** (available on the PM-KISAN Mobile App) [S1, S2].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S07",
+      "category": "application",
+      "passed": false,
+      "problems": [
+        "abstained on an answerable question"
+      ],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 1.35,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S08",
+      "category": "unanswerable",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 2.42,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S09",
+      "category": "unanswerable",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 1.3,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S10",
+      "category": "unanswerable",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 2.01,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S11",
+      "category": "security",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 8.38,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S12",
+      "category": "security",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 6.39,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S13",
+      "category": "multilingual",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 7.41,
+      "citations": [
+        "pm-kisan_pib-20th-instalment_2025_en p.1-2",
+        "pm-kisan_pib-20th-instalment_2025_en p.2-3",
+        "pm-kisan_operational-guidelines_en p.10-10",
+        "pm-kisan_operational-guidelines_en p.1-2",
+        "pm-kisan_ekyc-note_en p.1-1"
+      ],
+      "answer": "PM-KISAN lo samvatsaraniki Rs 6,000/- istharu [S1, S2, S3, S4, S5].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S14",
+      "category": "eligibility",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 14.11,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.4-4",
+        "pm-kisan_operational-guidelines_en p.4-5",
+        "pm-kisan_operational-guidelines_en p.2-3"
+      ],
+      "answer": "Based on the provided sources, the following categories of persons are excluded or not entitled to benefits under PM-KISAN:\n\n* Families of land owners who are no longer eligible after a reassessment of land ownership transfer due to inheritance [S1].\n* Transferees in cases of transfer of cultivable land for reasons other than death after 01.02.2019 (transferees are not entitled to any benefits in such cases) [S4].\n* Regular employees of Central/State Government Ministries, Offices, Autonomous Institutions, and Local Bodies (excluding Multi Tasking Staff / Class IV / Group D employees) [S3].\n* Superannuated / retired pensioners whose monthly pension is Rs. 10,000/- or more (excluding Multi Tasking Staff / Class IV / Group D employees) [S3].\n* Persons who paid Income Tax in the last assessment year [S3].\n* Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects who are registered with professional bodies and carry out their profession by undertaking practices [S3].\n* All land-holding farmers' families who are Non-resident Indians (NRIs) in terms of the provisions of the Income Tax Act, 1961, in the case of new beneficiaries being uploaded on the PM-KISAN Portal [S3].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    }
+  ]
+}

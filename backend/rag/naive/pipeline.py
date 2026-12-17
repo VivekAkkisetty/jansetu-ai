@@ -117,9 +117,17 @@ def finalize(raw_answer: str, hits: list[dict], model: str | None, latency_s: fl
     return RagAnswer(f"{text}\n\n{DISCLAIMER}", False, citations, model, latency_s, hits)
 
 
-def answer_question(question: str, k: int = 5, scheme_ids: list[str] | None = None) -> RagAnswer:
-    """scheme_ids: limit retrieval to these schemes; None = detect from the question."""
+def answer_question(
+    question: str,
+    k: int = 5,
+    scheme_ids: list[str] | None = None,
+    jurisdictions: list[str] | None = None,
+) -> RagAnswer:
+    """scheme_ids: limit retrieval to these schemes; None = detect from the question.
+    jurisdictions: e.g. ["central", "telangana"] from the map; ignored when a scheme is named.
+    """
     from backend.models.gemini_client import generate
+    from backend.retrieval.filters import RetrievalFilter, make_filter
     from backend.retrieval.hybrid import hybrid_search as search
     from backend.retrieval.query_expansion import expand_query
     from backend.retrieval.scheme_router import detect_schemes
@@ -130,9 +138,9 @@ def answer_question(question: str, k: int = 5, scheme_ids: list[str] | None = No
     if scheme_ids is None:
         scheme_ids = detect_schemes(question)
     query = expand_query(question)  # retrieval only; the prompt keeps the original question
-    hits = search(query, k=k, scheme_ids=scheme_ids or None)
-    if not hits and scheme_ids:  # named scheme has no chunks: fall back to all documents
-        hits = search(query, k=k)
+    hits = search(query, k=k, flt=make_filter(scheme_ids, jurisdictions))
+    if not hits and (scheme_ids or jurisdictions):  # nothing indexed there: search all current documents
+        hits = search(query, k=k, flt=RetrievalFilter())
     if not hits:
         return RagAnswer(ABSTAIN_MESSAGE, True)
     result = generate(build_prompt(question, hits))

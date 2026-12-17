@@ -98,6 +98,12 @@ def scheme_name(scheme_id: str) -> str:
 
 
 # ---------- Ask ----------
+def map_jurisdictions() -> list[str] | None:
+    """State picked on the map -> search Central + that state's documents."""
+    state = st.session_state.get("map_state")
+    return ["central", STATE_CODES[state]] if state in STATE_CODES else None
+
+
 def render_answer(result: RagAnswer) -> None:
     if result.abstained:
         st.info(result.answer)
@@ -128,7 +134,9 @@ def answer_pending() -> None:
     focus = st.session_state.get("focus")
     try:
         with st.chat_message("assistant", avatar="🌾"), st.spinner("Reading the official documents..."):
-            result = answer_question(question, scheme_ids=[focus] if focus else None)
+            result = answer_question(
+                question, scheme_ids=[focus] if focus else None, jurisdictions=map_jurisdictions()
+            )
         st.session_state.messages.append({"role": "assistant", "result": result})
     except ValueError as exc:  # input validation
         st.session_state.messages.append({"role": "error", "content": str(exc)})
@@ -159,6 +167,10 @@ def view_ask() -> None:
         c1.markdown(f'<p class="js-focus">Answering from <b>{esc(scheme_name(focus))}</b> documents only.</p>',
                     unsafe_allow_html=True)
         c2.button("Search all schemes", on_click=clear_focus, key="clear_focus")
+    elif map_jurisdictions():
+        state_label = JURISDICTION_LABELS[STATE_CODES[st.session_state.map_state]]
+        st.markdown(f'<p class="js-focus">Searching Central and <b>{esc(state_label)}</b> documents. '
+                    "Naming a scheme in your question searches that scheme.</p>", unsafe_allow_html=True)
 
     if not st.session_state.messages:
         st.markdown('<p class="js-lead">Ask in English, Telugu or Tenglish. Every answer shows the page it came from.</p>',
