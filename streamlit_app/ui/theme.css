@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,300..800&display=swap");
+
+:root {
+  --mist: #EDF2EE;
+  --paddy: #8DB580;
+  --paddy-deep: #5F8F5A;
+  --canal: #A9C9D6;
+  --turmeric: #E0B44C;
+  --ink: #1E3550;
+  --line: #d3ddd5;
+}
+
+html, body, [class*="st-"], .stMarkdown, .stChatMessage, button, input, textarea {
+  font-family: "Anek Telugu", system-ui, sans-serif !important;
+}
+
+/* Page frame */
+[data-testid="stAppViewContainer"] { background: var(--mist); }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 880px; padding-top: 1.4rem; padding-bottom: 7rem; }
+
+/* Conversation column reads like a document, not a card grid */
+[data-testid="stChatMessage"] {
+  background: transparent;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li {
+  font-size: 1.04rem; line-height: 1.6; color: var(--ink); max-width: 68ch;
+}
+
+/* Suggested questions: quiet outline pills */
+.stButton > button {
+  background: #f7faf7;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  padding: 0.35rem 1rem;
+  text-align: left;
+}
+.stButton > button:hover { border-color: var(--paddy-deep); color: var(--ink); background: #ffffff; }
+.stButton > button:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
+
+/* Input */
+[data-testid="stChatInput"] { border-radius: 16px; border: 1px solid var(--line); background: #ffffff; }
+[data-testid="stChatInput"]:focus-within { border-color: var(--paddy-deep); box-shadow: 0 0 0 3px rgba(224, 180, 76, 0.35); }
+
+/* Source list under an answer */
+.js-sources { margin-top: 0.6rem; padding: 0.7rem 0.9rem; background: #e3ece6; border-radius: 12px; }
+.js-sources p { font-size: 0.95rem !important; margin: 0.15rem 0; }
+
+/* Abstention: calm, informative, not an alarm */
+[data-testid="stAlert"], [data-testid="stAlertContainer"] {
+  background: #f3efe0 !important; border: 1px solid #e7dbb4; color: var(--ink) !important; border-radius: 12px;
+}
+
+.js-foot { color: #4b6070; font-size: 0.9rem; margin-top: 1.2rem; }

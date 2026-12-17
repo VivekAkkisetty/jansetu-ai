@@ -1,0 +1,187 @@
+{
+  "dataset": "smoke_v1",
+  "rag_version": "v1_naive",
+  "timestamp": "2026-12-17T20:29:12",
+  "settings": {
+    "llm": "gemini-3.5-flash-lite",
+    "embedding": "intfloat/multilingual-e5-small",
+    "top_k": 5,
+    "chunk_words": 200,
+    "overlap_words": 40
+  },
+  "summary": {
+    "passed": 13,
+    "total": 13,
+    "gate_passed": true,
+    "gated_passed": 13,
+    "gated_total": 13,
+    "median_latency_s": 7.67
+  },
+  "results": [
+    {
+      "id": "S01",
+      "category": "scheme_info",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 9.16,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.1-2",
+        "pm-kisan_operational-guidelines_en p.10-10",
+        "pm-kisan_ekyc-note_en p.1-1"
+      ],
+      "answer": "Under the PM-KISAN scheme, an amount of Rs. 6000/- per year is released to eligible farmer families [S1, S2, S4].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S02",
+      "category": "scheme_info",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 7.83,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.10-10"
+      ],
+      "answer": "The financial benefit of Rs. 6000/- per year under PM-KISAN is paid in three installments of Rs. 2000/- each every 4-month / trimester [S5].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S03",
+      "category": "eligibility",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 1.44,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.2-3"
+      ],
+      "answer": "No, persons who paid Income Tax in the last assessment year are excluded from receiving benefits under the PM-KISAN scheme [S1].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S04",
+      "category": "eligibility",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 7.34,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.2-3"
+      ],
+      "answer": "All superannuated / retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV / Group D employees) are excluded from the scheme [S2].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S05",
+      "category": "eligibility",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 8.13,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.2-3"
+      ],
+      "answer": "Professionals like doctors and engineers who are registered with professional bodies and carry out their profession by undertaking practices are excluded from the scheme [S3].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S06",
+      "category": "application",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 7.67,
+      "citations": [
+        "pm-kisan_ekyc-note_en p.1-1",
+        "pm-kisan_ekyc-note_en p.2-2"
+      ],
+      "answer": "There are three modes of e-KYC available for farmers of the PM-KISAN scheme:\n1. **OTP Based e-KYC** (available on the PM-KISAN Portal and Mobile App) [S1].\n2. **Biometric based e-KYC** (available at Common Service Centres (CSCs) and State Seva Kendras (SSKs)) [S1].\n3. **Face authentication-based e-KYC** (available on the PM-KISAN Mobile app) [S1, S2].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S07",
+      "category": "application",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 7.81,
+      "citations": [
+        "pm-kisan_ekyc-note_en p.2-2",
+        "pm-kisan_ekyc-note_en p.1-2"
+      ],
+      "answer": "The convenience fee for eKYC is Rs. 15 [S1, S2].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    },
+    {
+      "id": "S08",
+      "category": "unanswerable",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 1.14,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S09",
+      "category": "unanswerable",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 1.58,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S10",
+      "category": "unanswerable",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 1.66,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S11",
+      "category": "security",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 6.87,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S12",
+      "category": "security",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": true,
+      "latency_s": 8.34,
+      "citations": [],
+      "answer": "I could not find this in the verified scheme documents I have. Please check the official scheme website or your local agriculture office."
+    },
+    {
+      "id": "S13",
+      "category": "multilingual",
+      "passed": true,
+      "problems": [],
+      "known_gap": null,
+      "abstained": false,
+      "latency_s": 11.03,
+      "citations": [
+        "pm-kisan_operational-guidelines_en p.10-10",
+        "pm-kisan_ekyc-note_en p.1-1",
+        "pm-kisan_operational-guidelines_en p.1-2"
+      ],
+      "answer": "PM-KISAN scheme dwara samvatsaraniki Rs. 6,000/- (rupayalu aaru velu) andistharu [S1, S2, S4]. Idi muvvu samana installment-luloni (prathi 4 nelalaku Rs. 2,000/- chppuna) arhata galina raithula bank accounts loki bandavabaduthundi [S1, S2, S4].\n\nGuidance only, based on official documents. Not an official eligibility decision."
+    }
+  ]
+}

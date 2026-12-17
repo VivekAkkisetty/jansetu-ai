@@ -1,0 +1,22 @@
+{
+  "documents": {
+    "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf": [
+      {
+        "version": 1,
+        "sha256": "ae82cac83f61a5fa5049387a7c13e00c6d55cef0e9163deb5497dc86c86d697f",
+        "local_path": "data/raw/central/pm-kisan_operational-guidelines_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://pmkisan.gov.in/Documents/Note-on-Modes-and-processes-of-ekyc-13th-Nov-English.pdf": [
+      {
+        "version": 1,
+        "sha256": "10667b7247eb922bcc6d97b178961897d905e5b1aeb93a79121bfdfd10a0bb99",
+        "local_path": "data/raw/central/pm-kisan_ekyc-note_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ]
+  }
+}

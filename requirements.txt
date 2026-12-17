@@ -1,1 +1,11 @@
-# Pinned per stage as packages are installed (Stage 0.7 adds API SDKs).
+chromadb==1.5.9
+google-genai==3.11.1
+pymupdf==2.2
+pytest==9.2.0
+python-dotenv==1.2.4
+sentence-transformers==6.3.0
+streamlit==1.68.0
+# CPU-only torch on Linux (cloud) to avoid multi-GB CUDA downloads; normal wheel on macOS.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu ; sys_platform == "linux"
+torch==2.15.0 ; sys_platform == "darwin"

@@ -11,5 +11,10 @@ data/processed/
 .chroma/
 .qdrant/
 
-# Raw government documents: keep sources/manifest in Git, not the files (redistribution terms unverified)
+# Raw government documents: only checksum-registered official PDFs are committed (needed to rebuild the index on deploy).
 data/raw/**/*.pdf
+!data/raw/central/pm-kisan_operational-guidelines_en.pdf
+!data/raw/central/pm-kisan_ekyc-note_en.pdf
+
+# Private planning document, not part of the public repo
+JanSetu_AI_Complete_Project_Blueprint.pdf

@@ -1,0 +1,46 @@
+{
+  "scheme_id": "central-pm-kisan",
+  "rules_version": 1,
+  "status": "draft",
+  "review_note": "Transcribed from Operational Guidelines (revised as on 29.03.2020), clauses 3, 4.1, 5.1. Needs human verification against the PDF before status can be 'verified'. Also check myScheme/pmkisan.gov.in for amendments after 2020.",
+  "source": {
+    "doc_id": "pm-kisan_operational-guidelines_en",
+    "sha256": "ae82cac83f61a5fa5049387a7c13e00c6d55cef0e9163deb5497dc86c86d697f",
+    "source_url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
+  },
+  "attributes": {
+    "owns_cultivable_land": {"type": "bool", "question": "Does your family (husband, wife, minor children) own cultivable land?"},
+    "name_in_land_records": {"type": "bool", "question": "Is the land recorded in your family's name in the State land records?"},
+    "is_institutional_landholder": {"type": "bool", "question": "Is the land held by an institution (not a family)?"},
+    "member_constitutional_post": {"type": "bool", "question": "Does any family member hold, or did they hold, a constitutional post?"},
+    "member_minister_legislator_mayor_zp_chair": {"type": "bool", "question": "Is any family member a former/present Minister, MP, MLA, MLC, Mayor of a Municipal Corporation or District Panchayat Chairperson?"},
+    "member_govt_employee_excluding_mts_group_d": {"type": "bool", "question": "Is any family member a serving or retired Central/State government or PSE employee (not Multi Tasking Staff / Class IV / Group D)?"},
+    "member_monthly_pension_excluding_mts_group_d": {"type": "number", "question": "If a family member is a retired pensioner (not MTS / Class IV / Group D), what is the monthly pension in rupees? Enter 0 if none."},
+    "member_paid_income_tax_last_year": {"type": "bool", "question": "Did any family member pay income tax in the last assessment year?"},
+    "member_registered_practising_professional": {"type": "bool", "question": "Is any family member a practising doctor, engineer, lawyer, chartered accountant or architect registered with a professional body?"},
+    "is_nri_new_beneficiary": {"type": "bool", "question": "Is this a new registration for a family that is Non-Resident Indian (NRI) under the Income Tax Act, 1961?"}
+  },
+  "conditions": [
+    {"id": "R1", "attribute": "owns_cultivable_land", "operator": "eq", "value": true, "effect": "required",
+     "description": "Family must own cultivable land.", "evidence": {"page": 2, "clause": "3"}},
+    {"id": "R2", "attribute": "name_in_land_records", "operator": "eq", "value": true, "effect": "required",
+     "description": "Name must be entered in land records (exception exists for North-East States and Jharkhand).", "evidence": {"page": 3, "clause": "5.1"},
+     "exceptions_note": "Not applied automatically: NE States / Jharkhand exception needs state attribute; engine must return 'unknown' rather than 'not_eligible' for those states."},
+    {"id": "X1", "attribute": "is_institutional_landholder", "operator": "eq", "value": true, "effect": "excludes",
+     "description": "Institutional landholders excluded.", "evidence": {"page": 2, "clause": "4.1(a)"}},
+    {"id": "X2", "attribute": "member_constitutional_post", "operator": "eq", "value": true, "effect": "excludes",
+     "description": "Former/present holders of constitutional posts excluded.", "evidence": {"page": 2, "clause": "4.1(b)(i)"}},
+    {"id": "X3", "attribute": "member_minister_legislator_mayor_zp_chair", "operator": "eq", "value": true, "effect": "excludes",
+     "description": "Former/present Ministers, legislators, Mayors, District Panchayat Chairpersons excluded.", "evidence": {"page": 2, "clause": "4.1(b)(ii)"}},
+    {"id": "X4", "attribute": "member_govt_employee_excluding_mts_group_d", "operator": "eq", "value": true, "effect": "excludes",
+     "description": "Serving/retired government and PSE employees excluded (MTS / Class IV / Group D not excluded).", "evidence": {"page": 2, "clause": "4.1(b)(iii)"}},
+    {"id": "X5", "attribute": "member_monthly_pension_excluding_mts_group_d", "operator": "gte", "value": 10000, "effect": "excludes",
+     "description": "Retired pensioners with monthly pension Rs.10,000 or more excluded (MTS / Class IV / Group D not excluded).", "evidence": {"page": 3, "clause": "4.1(b)(iv)"}},
+    {"id": "X6", "attribute": "member_paid_income_tax_last_year", "operator": "eq", "value": true, "effect": "excludes",
+     "description": "Persons who paid income tax in last assessment year excluded.", "evidence": {"page": 3, "clause": "4.1(b)(v)"}},
+    {"id": "X7", "attribute": "member_registered_practising_professional", "operator": "eq", "value": true, "effect": "excludes",
+     "description": "Registered practising professionals excluded.", "evidence": {"page": 3, "clause": "4.1(b)(vi)"}},
+    {"id": "X8", "attribute": "is_nri_new_beneficiary", "operator": "eq", "value": true, "effect": "excludes",
+     "description": "NRI families excluded for new beneficiaries.", "evidence": {"page": 3, "clause": "4.1(c)"}}
+  ]
+}

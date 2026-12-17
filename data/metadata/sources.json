@@ -1,0 +1,93 @@
+{
+  "_note": "Only entries verified by reading the official page are listed. Documents are NOT downloaded yet. Checksums/versions are filled at download time.",
+  "schemes": [
+    {
+      "scheme_id": "central-pm-kisan",
+      "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "jurisdiction": "central",
+      "category": "agriculture",
+      "issuing_authority": "Ministry of Agriculture and Farmers Welfare",
+      "access_date": "2026-12-17",
+      "status": "verified_listing_not_downloaded",
+      "sources": [
+        {
+          "role": "scheme_page",
+          "url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+          "type": "web"
+        },
+        {
+          "role": "operational_guidelines",
+          "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/pm-kisan_operational-guidelines_en.pdf",
+          "sha256": "ae82cac83f61a5fa5049387a7c13e00c6d55cef0e9163deb5497dc86c86d697f",
+          "bytes": 824649,
+          "download_date": "2026-12-17",
+          "title": "PM-KISAN Operational Guidelines (revised 29.03.2020)"
+        },
+        {
+          "role": "ekyc_note",
+          "url": "https://pmkisan.gov.in/Documents/Note-on-Modes-and-processes-of-ekyc-13th-Nov-English.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/pm-kisan_ekyc-note_en.pdf",
+          "sha256": "10667b7247eb922bcc6d97b178961897d905e5b1aeb93a79121bfdfd10a0bb99",
+          "bytes": 77413,
+          "download_date": "2026-12-17",
+          "title": "PM-KISAN note on eKYC modes"
+        }
+      ]
+    },
+    {
+      "scheme_id": "ts-rythu-bima",
+      "name": "Rythu Bima Scheme",
+      "jurisdiction": "telangana",
+      "category": "agriculture",
+      "issuing_authority": "Government of Telangana",
+      "access_date": "2026-12-17",
+      "status": "verified_listing_not_downloaded",
+      "sources": [
+        {
+          "role": "scheme_page",
+          "url": "https://www.myscheme.gov.in/schemes/rythu-bima",
+          "type": "web"
+        },
+        {
+          "role": "guideline",
+          "url": "https://interstatecouncil.gov.in/wp-content/uploads/2023/08/Telangana1.pdf",
+          "type": "pdf",
+          "downloaded": false,
+          "note": "URL redirects to interstatecouncil.mha.gov.in homepage (2026-12-17); document moved/removed - find new official source"
+        },
+        {
+          "role": "official_portal",
+          "url": "https://www.rythubharosa.telangana.gov.in/Default_Home.aspx",
+          "type": "web"
+        }
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "jurisdiction": "andhra_pradesh",
+      "category": "agriculture",
+      "scheme": "Annadata Sukhibhava",
+      "found": [
+        "https://annadathasukhibhava.ap.gov.in/ (official AP portal; status check by Aadhaar only, no guideline/eligibility document found 2026-12-17)"
+      ],
+      "note": "No official guideline PDF found yet. Do not use unofficial/spam-slug URLs. Look for AP Agriculture Dept G.O. or guidelines."
+    },
+    {
+      "jurisdiction": "telangana",
+      "category": "agriculture",
+      "scheme": "Rythu Bharosa",
+      "found": [
+        "https://rythubharosa.telangana.gov.in/Default_Home.aspx (official portal, overview only)",
+        "https://kamareddy.telangana.gov.in/scheme/rythu-bharosa/ (district page, thin; district pages contradict each other on eligibility)",
+        "https://finance.telangana.gov.in/PreviewPage.do?filePath=budget-2025-26-books&fileName=english.pdf (budget speech 2025-26: Rythu Bharosa Rs 12,000/acre/year, launched 26 Jan 2025; speech not a rules document)"
+      ],
+      "note": "Need the official G.O./guidelines for Rythu Bharosa; earlier Rythu Bima PDF link is dead."
+    }
+  ]
+}
