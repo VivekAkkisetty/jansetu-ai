@@ -1,0 +1,1 @@
+# Pinned per stage as packages are installed (Stage 0.7 adds API SDKs).
