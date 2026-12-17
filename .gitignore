@@ -10,3 +10,6 @@ data/processed/
 *.sqlite3
 .chroma/
 .qdrant/
+
+# Raw government documents: keep sources/manifest in Git, not the files (redistribution terms unverified)
+data/raw/**/*.pdf
