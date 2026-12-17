@@ -1,0 +1,1 @@
+three.js 0.187.0 from registry.npmjs.org, tarball sha512 verified (npm integrity). MIT license.

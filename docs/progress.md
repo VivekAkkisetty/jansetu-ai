@@ -72,3 +72,19 @@ Plan: 3.1 BM25 + hybrid (RRF) [done] -> 3.2 query rewriting (Tenglish/Telugu -> 
 - Bug found in Chrome: Chrome flattens preserve-3d while an opacity animation runs on children; removed those animations.
 - Retrieval gap found: "Who cannot get PM-KISAN?" misses the exclusion pages in vector, BM25 and hybrid -> logged as smoke S14 known_gap; fix planned with query rewriting (Stage 3.2). Suggestion text changed to "Who is not eligible for PM-KISAN?" (verified: correct answer, pages 2-3 and 4-5).
 - Verified in Chrome (desktop) and the app's own browser (mobile 375px). Tests: 41 passed.
+
+## Deploy (2026-12-17)
+- Public repo: https://github.com/VivekAkkisetty/jansetu-ai ; live app: https://jansetu-ai.streamlit.app (Streamlit Community Cloud, Python 3.11, GEMINI_API_KEY entered by the owner in Secrets).
+- Cloud start: checksum-verified PDFs -> extract -> 32 chunks -> Chroma index (backend/rag/naive/bootstrap.py).
+- Verified live: Tenglish question "PM-KISAN lo samvatsaraniki entha dabbu istaru?" -> Rs.6000, cited guidelines p.10, 1.2s.
+- Open: uv fails to resolve with the extra PyTorch CPU index (Streamlit falls back to pip, which works); st.components.v1.html is deprecated in favour of st.iframe.
+
+## More schemes + 3D map UI (2026-12-17)
+- Documents: 12 official PDFs across 9 schemes (Central: PM-KISAN + PIB 2025 update, PM-KMY guidelines + FAQs, PMAY-U 2.0 guidelines, PMAY-G PIB, Soil Health Card PIB, AB-PMJAY 2018 guidelines; AP: NTR Bharosa pension G.O.Ms.43, Annadata Sukhibhava NIC report; TS: Rythu Bharosa NIC note). 596 chunks.
+- Not added: RBI KCC Directions 2026 (download behind a bot check), PMFBY (only insurer-hosted copies), Rythu Bima (no official PDF). Listed in sources.json "pending".
+- Retrieval: scheme router (aliases, spelling-variant safe) -> scheme-filtered hybrid (vector + BM25, RRF); rule-based query expansion ("cannot get" -> "exclusion criteria"). Answer language decided in code (English / Tenglish / Telugu script) after an English question got a Telugu/Hindi answer.
+- Smoke: 14/14 (S14 "Who cannot get PM-KISAN?" fixed). Some new-doc questions correctly abstain (e.g. Rythu Bharosa per-acre amount is not in the NIC note).
+- Eligibility: deterministic engine (backend/eligibility/engine.py), PM-KISAN draft rules shown with a "draft" banner; answers never sent to the LLM.
+- UI: three.js 0.187.0 (npm tarball sha512 verified, vendored under streamlit_app/static) 3D map of AP (13 districts, older layout in dataset) + TS (33) from geoBoundaries ADM2 (ODbL); click a state to filter; sections: Ask / Browse schemes / Check eligibility; "Ask about this" focuses retrieval on one scheme.
+- Deploy: bootstrap now rebuilds the index when the active document set changes (fingerprint file); tested old 29-chunk index -> 596.
+- Tests: 53 passed.

@@ -1,0 +1,55 @@
+.js-map {
+  position: relative;
+  height: 460px;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 70% 0%, #F7FAF6 0%, rgba(247, 250, 246, 0) 60%),
+    linear-gradient(180deg, #DCE8EC 0%, #E6EEE8 55%, #EDF2EE 100%);
+  font-family: "Anek Telugu", system-ui, sans-serif;
+  color: #1E3550;
+}
+.js-stage { position: absolute; inset: 0; }
+.js-stage canvas { display: block; touch-action: pan-y; }
+.js-fallback { padding: 2rem; color: #4b6070; }
+
+.js-tip {
+  position: absolute; top: 0; left: 0; pointer-events: none;
+  background: #ffffff; border: 1px solid #d3ddd5; border-radius: 10px;
+  padding: 0.3rem 0.65rem; font-size: 0.92rem; white-space: nowrap;
+  opacity: 0; transition: opacity 120ms ease;
+  box-shadow: 0 6px 18px rgba(30, 53, 80, 0.10);
+}
+.js-tip.on { opacity: 1; }
+
+.js-label {
+  position: absolute; top: 0; left: 0; pointer-events: none;
+  font-weight: 650; font-stretch: 115%; font-size: 1.05rem; letter-spacing: 0.01em;
+  color: #1E3550; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 12px rgba(255, 255, 255, 0.8);
+  transition: opacity 200ms ease;
+}
+.js-label.dim { opacity: 0.35; }
+.js-map:not(.ready) .js-label { visibility: hidden; }
+
+.js-legend {
+  position: absolute; left: 20px; bottom: 44px; display: flex; flex-wrap: wrap; gap: 8px;
+}
+.js-legend button {
+  font: inherit; font-size: 0.95rem; color: #1E3550; cursor: pointer;
+  background: rgba(255, 255, 255, 0.85); border: 1px solid #d3ddd5; border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+}
+.js-legend button[aria-pressed="true"] { background: #1E3550; border-color: #1E3550; color: #ffffff; }
+.js-legend button:focus-visible { outline: 3px solid #E0B44C; outline-offset: 2px; }
+
+.js-hint { position: absolute; left: 22px; bottom: 14px; margin: 0; font-size: 0.85rem; color: #4b6070; }
+.js-credit {
+  position: absolute; right: 18px; top: 14px; margin: 0;
+  font-size: 0.72rem; color: #6a7d8a; text-align: right;
+}
+
+@media (max-width: 640px) {
+  .js-map { height: 400px; }
+  .js-hint { display: none; }
+  .js-legend { bottom: 14px; left: 12px; }
+}

@@ -174,7 +174,7 @@
       "keywords": [
         "income tax"
       ],
-      "known_gap": "Vocabulary mismatch ('cannot get' vs 'excluded/not eligible'): vector, BM25 and hybrid all miss p.2-3 (found 2026-12-17 in UI test). Planned fix: query rewriting (Stage 3.2)."
+      "note": "Fixed 2026-12-17 by scheme filter + query expansion + hybrid retrieval."
     }
   ]
 }

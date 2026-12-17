@@ -17,6 +17,96 @@
         "registered_on": "2026-12-17",
         "status": "active"
       }
+    ],
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc202581597201.pdf": [
+      {
+        "version": 1,
+        "sha256": "cb739585b7794b79dc61a164fcd744de4fc5bc1de75b1402db387b03eac40df8",
+        "local_path": "data/raw/central/pm-kisan_pib-20th-instalment_2025_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf": [
+      {
+        "version": 1,
+        "sha256": "a60ec28b4d4344a60447efe61abbca5c45b8a291633518b353beb91aee8546ef",
+        "local_path": "data/raw/central/pm-kmy_operational-guidelines_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://pmkisan.gov.in/Documents/PM-KMY%20-%20FAQs.pdf": [
+      {
+        "version": 1,
+        "sha256": "4e19dfdc8af92ae8b60c324251abee3e053835c936b17e2123bed0ef9a36a43a",
+        "local_path": "data/raw/central/pm-kmy_faqs_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf": [
+      {
+        "version": 1,
+        "sha256": "1aeb07d0aefcd74e42ca612bfcea00585efce9388e4f6c6d44009b0b22860e93",
+        "local_path": "data/raw/central/soil-health-card_pib_2025_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf": [
+      {
+        "version": 1,
+        "sha256": "74c4f6724f6645f08463e9b09009edd3ddd720739bf2a13af0f4bf22fea4b0f3",
+        "local_path": "data/raw/central/pmay-u-2_scheme-guidelines_2024_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc2026331836801.pdf": [
+      {
+        "version": 1,
+        "sha256": "c4db047ee3454392f99a9d8fcb92209fadc0ec42cf14e3c95eb5439c64d376e8",
+        "local_path": "data/raw/central/pmay-g_pib_2026_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2022/05/2022050996.pdf": [
+      {
+        "version": 1,
+        "sha256": "7e4e1baca9bfd856cd25264f39d7fd6e2a34e7324354586d45aa08e1b929ce0a",
+        "local_path": "data/raw/central/ab-pmjay_operational-guidelines_2018_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf": [
+      {
+        "version": 1,
+        "sha256": "e884bbe2d8a8a32507c0bb062272e5a0ac8c9ae9de01c331e212a1f24c4a4765",
+        "local_path": "data/raw/andhra_pradesh/ntr-bharosa-pension_go-ms-43_2024_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://cdnbbsr.s3waas.gov.in/s30189caa552598b845b29b17a427692d1/uploads/2025/08/2025080621.pdf": [
+      {
+        "version": 1,
+        "sha256": "8802544bdfabb0308030c42cc57d52d2967e723435a91721a6687c2e6825389d",
+        "local_path": "data/raw/andhra_pradesh/annadata-sukhibhava_launch-report_2025_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
+    ],
+    "https://cdnbbsr.s3waas.gov.in/s3814a9c18f5abff398787c9cfcbf3d80c/uploads/2025/06/2025062373.pdf": [
+      {
+        "version": 1,
+        "sha256": "c5e638545938fda7a83d8942ae5c42ba6a90d64c7e36a37031ba06bd4bd3d9e5",
+        "local_path": "data/raw/telangana/rythu-bharosa_nic-note_2025_en.pdf",
+        "registered_on": "2026-12-17",
+        "status": "active"
+      }
     ]
   }
 }

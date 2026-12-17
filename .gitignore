@@ -11,10 +11,8 @@ data/processed/
 .chroma/
 .qdrant/
 
-# Raw government documents: only checksum-registered official PDFs are committed (needed to rebuild the index on deploy).
-data/raw/**/*.pdf
-!data/raw/central/pm-kisan_operational-guidelines_en.pdf
-!data/raw/central/pm-kisan_ekyc-note_en.pdf
+# Raw official PDFs ARE committed: the deploy rebuilds the index from them, and
+# bootstrap refuses any PDF whose SHA-256 is not an active registry version.
 
 # Private planning document, not part of the public repo
 JanSetu_AI_Complete_Project_Blueprint.pdf

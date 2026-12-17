@@ -61,10 +61,15 @@ def build_index(chunks: list[dict], path: Path = CHROMA_DIR) -> int:
     return col.count()
 
 
-def search(question: str, k: int = 5, path: Path = CHROMA_DIR) -> list[dict]:
-    """Vector similarity search. Returns top-k chunks with cosine similarity score."""
+def search(
+    question: str, k: int = 5, path: Path = CHROMA_DIR, scheme_ids: list[str] | None = None
+) -> list[dict]:
+    """Vector similarity search, optionally only within the given schemes' chunks."""
     col = _collection(path)
-    res = col.query(query_embeddings=[embed_query(question)], n_results=k)
+    where = None
+    if scheme_ids:
+        where = {"scheme_id": scheme_ids[0]} if len(scheme_ids) == 1 else {"scheme_id": {"$in": scheme_ids}}
+    res = col.query(query_embeddings=[embed_query(question)], n_results=k, where=where)
     hits = []
     for cid, doc, meta, dist in zip(
         res["ids"][0], res["documents"][0], res["metadatas"][0], res["distances"][0]

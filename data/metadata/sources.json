@@ -8,7 +8,7 @@
       "category": "agriculture",
       "issuing_authority": "Ministry of Agriculture and Farmers Welfare",
       "access_date": "2026-12-17",
-      "status": "verified_listing_not_downloaded",
+      "status": "downloaded",
       "sources": [
         {
           "role": "scheme_page",
@@ -36,7 +36,24 @@
           "bytes": 77413,
           "download_date": "2026-12-17",
           "title": "PM-KISAN note on eKYC modes"
+        },
+        {
+          "role": "pib_update_2025",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc202581597201.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/pm-kisan_pib-20th-instalment_2025_en.pdf",
+          "sha256": "cb739585b7794b79dc61a164fcd744de4fc5bc1de75b1402db387b03eac40df8",
+          "bytes": 957521,
+          "download_date": "2026-12-17",
+          "title": "PIB backgrounder: PM-KISAN 20th instalment (1 Aug 2025)"
         }
+      ],
+      "aliases": [
+        "PM-KISAN",
+        "PM Kisan Samman Nidhi",
+        "Kisan Samman Nidhi",
+        "PMKSN"
       ]
     },
     {
@@ -46,7 +63,7 @@
       "category": "agriculture",
       "issuing_authority": "Government of Telangana",
       "access_date": "2026-12-17",
-      "status": "verified_listing_not_downloaded",
+      "status": "listing_only",
       "sources": [
         {
           "role": "scheme_page",
@@ -65,29 +82,270 @@
           "url": "https://www.rythubharosa.telangana.gov.in/Default_Home.aspx",
           "type": "web"
         }
+      ],
+      "aliases": [
+        "Rythu Bima",
+        "Raithu Bima"
+      ]
+    },
+    {
+      "scheme_id": "central-pm-kmy",
+      "name": "Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY)",
+      "jurisdiction": "central",
+      "category": "agriculture",
+      "issuing_authority": "Ministry of Agriculture and Farmers Welfare",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "operational_guidelines",
+          "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/pm-kmy_operational-guidelines_en.pdf",
+          "sha256": "a60ec28b4d4344a60447efe61abbca5c45b8a291633518b353beb91aee8546ef",
+          "bytes": 1131666,
+          "download_date": "2026-12-17",
+          "title": "PM-KMY Operational Guidelines"
+        },
+        {
+          "role": "faq",
+          "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20FAQs.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/pm-kmy_faqs_en.pdf",
+          "sha256": "4e19dfdc8af92ae8b60c324251abee3e053835c936b17e2123bed0ef9a36a43a",
+          "bytes": 842281,
+          "download_date": "2026-12-17",
+          "title": "PM-KMY Frequently Asked Questions"
+        }
+      ],
+      "aliases": [
+        "PM-KMY",
+        "PM Kisan Maandhan",
+        "PM Kisan Maan-Dhan",
+        "Kisan Maandhan",
+        "Maandhan",
+        "Maan Dhan"
+      ]
+    },
+    {
+      "scheme_id": "central-soil-health-card",
+      "name": "Soil Health Card Scheme",
+      "jurisdiction": "central",
+      "category": "agriculture",
+      "issuing_authority": "Ministry of Agriculture and Farmers Welfare",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "pib_backgrounder",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/soil-health-card_pib_2025_en.pdf",
+          "sha256": "1aeb07d0aefcd74e42ca612bfcea00585efce9388e4f6c6d44009b0b22860e93",
+          "bytes": 538074,
+          "download_date": "2026-12-17",
+          "title": "PIB backgrounder: Soil Health Card (16 Aug 2025)"
+        }
+      ],
+      "aliases": [
+        "Soil Health Card",
+        "Soil Health"
+      ]
+    },
+    {
+      "scheme_id": "central-pmay-u",
+      "name": "Pradhan Mantri Awas Yojana - Urban 2.0 (PMAY-U 2.0)",
+      "jurisdiction": "central",
+      "category": "housing",
+      "issuing_authority": "Ministry of Housing and Urban Affairs",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "operational_guidelines",
+          "url": "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/pmay-u-2_scheme-guidelines_2024_en.pdf",
+          "sha256": "74c4f6724f6645f08463e9b09009edd3ddd720739bf2a13af0f4bf22fea4b0f3",
+          "bytes": 5771975,
+          "download_date": "2026-12-17",
+          "title": "PMAY-Urban 2.0 Scheme Guidelines (Sept 2024)"
+        }
+      ],
+      "aliases": [
+        "PMAY-U",
+        "PMAY Urban",
+        "PMAY-U 2.0",
+        "Awas Yojana Urban",
+        "Awas Yojana - Urban"
+      ]
+    },
+    {
+      "scheme_id": "central-pmay-g",
+      "name": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+      "jurisdiction": "central",
+      "category": "housing",
+      "issuing_authority": "Ministry of Rural Development",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "pib_backgrounder",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc2026331836801.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/pmay-g_pib_2026_en.pdf",
+          "sha256": "c4db047ee3454392f99a9d8fcb92209fadc0ec42cf14e3c95eb5439c64d376e8",
+          "bytes": 789855,
+          "download_date": "2026-12-17",
+          "title": "PIB backgrounder: PMAY-G (31 Mar 2026)"
+        }
+      ],
+      "aliases": [
+        "PMAY-G",
+        "PMAY Gramin",
+        "Awaas Yojana Gramin",
+        "Awas Yojana Gramin"
+      ]
+    },
+    {
+      "scheme_id": "central-ab-pmjay",
+      "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+      "jurisdiction": "central",
+      "category": "health",
+      "issuing_authority": "National Health Authority",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "operational_guidelines",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2022/05/2022050996.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/central/ab-pmjay_operational-guidelines_2018_en.pdf",
+          "sha256": "7e4e1baca9bfd856cd25264f39d7fd6e2a34e7324354586d45aa08e1b929ce0a",
+          "bytes": 1077303,
+          "download_date": "2026-12-17",
+          "title": "AB-NHPM (PM-JAY) Operational Guidelines (2018; may be partly superseded)"
+        }
+      ],
+      "aliases": [
+        "PM-JAY",
+        "PMJAY",
+        "Ayushman Bharat",
+        "Ayushman",
+        "Jan Arogya"
+      ]
+    },
+    {
+      "scheme_id": "ap-ntr-bharosa-pension",
+      "name": "NTR Bharosa Pension Scheme",
+      "jurisdiction": "andhra_pradesh",
+      "category": "pension",
+      "issuing_authority": "Panchayat Raj and Rural Development Dept, Govt of Andhra Pradesh",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "government_order",
+          "url": "https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/andhra_pradesh/ntr-bharosa-pension_go-ms-43_2024_en.pdf",
+          "sha256": "e884bbe2d8a8a32507c0bb062272e5a0ac8c9ae9de01c331e212a1f24c4a4765",
+          "bytes": 344826,
+          "download_date": "2026-12-17",
+          "title": "G.O.Ms.No.43 (13.06.2024): NTR Bharosa pension amounts"
+        }
+      ],
+      "aliases": [
+        "NTR Bharosa",
+        "NTR pension",
+        "Bharosa pension"
+      ]
+    },
+    {
+      "scheme_id": "ap-annadata-sukhibhava",
+      "name": "Annadata Sukhibhava - PM-KISAN",
+      "jurisdiction": "andhra_pradesh",
+      "category": "agriculture",
+      "issuing_authority": "Government of Andhra Pradesh (NIC report)",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "launch_report",
+          "url": "https://cdnbbsr.s3waas.gov.in/s30189caa552598b845b29b17a427692d1/uploads/2025/08/2025080621.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/andhra_pradesh/annadata-sukhibhava_launch-report_2025_en.pdf",
+          "sha256": "8802544bdfabb0308030c42cc57d52d2967e723435a91721a6687c2e6825389d",
+          "bytes": 1047492,
+          "download_date": "2026-12-17",
+          "title": "Report on the launch of Annadata Sukhibhava - PM-KISAN (Aug 2025)"
+        }
+      ],
+      "aliases": [
+        "Annadata Sukhibhava",
+        "Annadatha Sukhibhava",
+        "Annadata"
+      ]
+    },
+    {
+      "scheme_id": "ts-rythu-bharosa",
+      "name": "Rythu Bharosa",
+      "jurisdiction": "telangana",
+      "category": "agriculture",
+      "issuing_authority": "Agriculture Department, Govt of Telangana (NIC Telangana)",
+      "access_date": "2026-12-17",
+      "status": "downloaded",
+      "sources": [
+        {
+          "role": "nic_note",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3814a9c18f5abff398787c9cfcbf3d80c/uploads/2025/06/2025062373.pdf",
+          "type": "pdf",
+          "downloaded": true,
+          "local_path": "data/raw/telangana/rythu-bharosa_nic-note_2025_en.pdf",
+          "sha256": "c5e638545938fda7a83d8942ae5c42ba6a90d64c7e36a37031ba06bd4bd3d9e5",
+          "bytes": 703842,
+          "download_date": "2026-12-17",
+          "title": "NIC Telangana note: Rythu Bharosa 2025"
+        }
+      ],
+      "aliases": [
+        "Rythu Bharosa",
+        "Raithu Bharosa",
+        "Rythu Bandhu",
+        "Rythubandhu"
       ]
     }
   ],
   "pending": [
     {
-      "jurisdiction": "andhra_pradesh",
-      "category": "agriculture",
-      "scheme": "Annadata Sukhibhava",
+      "jurisdiction": "central",
+      "scheme": "Kisan Credit Card",
       "found": [
-        "https://annadathasukhibhava.ap.gov.in/ (official AP portal; status check by Aadhaar only, no guideline/eligibility document found 2026-12-17)"
+        "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13522 (RBI KCC Directions 2026; PDF behind a bot check, not downloaded)"
       ],
-      "note": "No official guideline PDF found yet. Do not use unofficial/spam-slug URLs. Look for AP Agriculture Dept G.O. or guidelines."
+      "note": "Owner can download manually from RBI."
+    },
+    {
+      "jurisdiction": "central",
+      "scheme": "PMFBY",
+      "found": [],
+      "note": "2023 guidelines only found on insurer sites, not on a government host. Not added."
     },
     {
       "jurisdiction": "telangana",
-      "category": "agriculture",
-      "scheme": "Rythu Bharosa",
+      "scheme": "Rythu Bima",
       "found": [
-        "https://rythubharosa.telangana.gov.in/Default_Home.aspx (official portal, overview only)",
-        "https://kamareddy.telangana.gov.in/scheme/rythu-bharosa/ (district page, thin; district pages contradict each other on eligibility)",
-        "https://finance.telangana.gov.in/PreviewPage.do?filePath=budget-2025-26-books&fileName=english.pdf (budget speech 2025-26: Rythu Bharosa Rs 12,000/acre/year, launched 26 Jan 2025; speech not a rules document)"
+        "https://rythubandhu.telangana.gov.in/"
       ],
-      "note": "Need the official G.O./guidelines for Rythu Bharosa; earlier Rythu Bima PDF link is dead."
+      "note": "No official guideline PDF found."
     }
   ]
 }

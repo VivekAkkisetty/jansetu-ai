@@ -23,3 +23,24 @@ def document_titles(manifest: Path = MANIFEST) -> dict[str, str]:
 
 def title_for(doc_id: str) -> str:
     return document_titles().get(doc_id, doc_id)
+
+
+JURISDICTION_LABELS = {"central": "Central Government", "andhra_pradesh": "Andhra Pradesh", "telangana": "Telangana"}
+STATE_CODES = {"AP": "andhra_pradesh", "TS": "telangana"}
+
+
+def scheme_directory(manifest: Path = MANIFEST) -> list[dict]:
+    """Schemes with their downloaded official documents, for the scheme browser."""
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    out = []
+    for s in data["schemes"]:
+        docs = [
+            {"title": src.get("title", Path(src["local_path"]).stem), "url": src["url"]}
+            for src in s["sources"]
+            if src.get("downloaded") and src.get("local_path")
+        ]
+        out.append({
+            "scheme_id": s["scheme_id"], "name": s["name"], "jurisdiction": s["jurisdiction"],
+            "category": s["category"], "authority": s["issuing_authority"], "documents": docs,
+        })
+    return out

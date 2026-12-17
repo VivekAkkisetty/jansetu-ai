@@ -46,3 +46,11 @@ def test_answer_with_citation_gets_disclaimer():
 def test_grouped_citations_are_parsed():
     cits = extract_citations("Amount is Rs 6000 [S1, S2]. More [S2][S1].", HITS)
     assert [c.source_id for c in cits] == ["S1", "S2"]
+
+
+def test_answer_language_detection():
+    from backend.rag.naive.pipeline import answer_language
+
+    assert answer_language("Who cannot get PM-KISAN?") == "English"
+    assert answer_language("PM-KISAN lo samvatsaraniki entha dabbu istaru?").startswith("Telugu written")
+    assert answer_language("పీఎం కిసాన్ ఎంత?").startswith("Telugu (Telugu script)")

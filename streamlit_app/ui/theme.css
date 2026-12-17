@@ -17,7 +17,7 @@ html, body, [class*="st-"], .stMarkdown, .stChatMessage, button, input, textarea
 /* Page frame */
 [data-testid="stAppViewContainer"] { background: var(--mist); }
 [data-testid="stHeader"] { background: transparent; }
-.block-container { max-width: 880px; padding-top: 1.4rem; padding-bottom: 7rem; }
+.block-container { max-width: 1000px; padding-top: 1.6rem; padding-bottom: 7rem; }
 
 /* Conversation column reads like a document, not a card grid */
 [data-testid="stChatMessage"] {
@@ -57,3 +57,46 @@ html, body, [class*="st-"], .stMarkdown, .stChatMessage, button, input, textarea
 }
 
 .js-foot { color: #4b6070; font-size: 0.9rem; margin-top: 1.2rem; }
+
+/* Header */
+.js-head { margin: 0 0 1.1rem; }
+.js-mark { font-weight: 700; font-stretch: 112%; font-size: 1.05rem; margin: 0 0 0.6rem; color: var(--ink); }
+.js-mark::before {
+  content: ""; display: inline-block; width: 26px; height: 13px; margin-right: 8px; vertical-align: -1px;
+  border: 3px solid var(--turmeric); border-bottom: 0; border-radius: 26px 26px 0 0;
+}
+.js-head h1 {
+  font-weight: 650 !important; font-stretch: 116%; font-size: clamp(1.7rem, 3.4vw, 2.35rem) !important;
+  line-height: 1.12 !important; letter-spacing: -0.01em; color: var(--ink) !important;
+  max-width: 24ch; padding: 0 !important; margin: 0 !important;
+}
+.js-te { margin: 0.55rem 0 0; font-size: 1.05rem; color: #3d5466; }
+
+/* Section switcher */
+[data-testid="stButtonGroup"] { margin: 1.3rem 0 0.6rem; }
+[data-testid="stButtonGroup"] button { font-size: 1rem !important; padding: 0.45rem 1.1rem !important; }
+
+.js-lead { color: #3d5466; font-size: 1.02rem; margin: 0.4rem 0 0.8rem; }
+.js-focus { margin: 0; padding: 0.55rem 0.9rem; background: #f3efe0; border-radius: 12px; color: var(--ink); }
+.js-muted { color: #5b6f7c; font-size: 0.92rem; }
+
+/* Scheme browser: a readable list, grouped by government */
+.js-group {
+  font-weight: 650 !important; font-stretch: 110%; font-size: 1.2rem !important; color: var(--ink) !important;
+  margin: 1.6rem 0 0.2rem !important; padding: 0 0 0.4rem !important; border-bottom: 2px solid var(--line);
+}
+.js-scheme { padding: 0.9rem 0 0.3rem; }
+.js-scheme h4 { margin: 0.1rem 0 0.15rem !important; padding: 0 !important; font-size: 1.12rem !important; color: var(--ink) !important; }
+.js-scheme p { margin: 0; }
+.js-cat { font-size: 0.85rem; color: var(--paddy-deep); font-weight: 600; }
+.js-scheme ul { margin: 0.45rem 0 0.2rem 1.1rem; padding: 0; }
+.js-scheme li { font-size: 0.95rem; margin: 0.15rem 0; }
+
+/* Eligibility */
+.js-draft { background: #f3efe0; border: 1px solid #e7dbb4; border-radius: 12px; padding: 0.75rem 0.95rem; margin: 0.4rem 0 1rem; font-size: 0.97rem; }
+.js-findings { margin: 0.5rem 0 0 1.1rem; }
+.js-findings li { margin: 0.35rem 0; }
+[data-testid="stForm"] { border: 1px solid var(--line); border-radius: 16px; background: #f7faf7; }
+
+/* Hide Streamlit's heading anchor icons */
+[data-testid='stHeaderActionElements'], .js-head h1 a, .js-group a { display: none !important; }

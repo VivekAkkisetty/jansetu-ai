@@ -29,15 +29,35 @@ RULES:
 5. Never promise approval or eligibility; describe conditions as written.
 6. Attach each fact (amounts, fees, dates) only to the exact item the source links it to.
    Do not carry a fact from one item, mode or step over to another.
-7. Answer in the same language and script as the QUESTION. If the question is Telugu written
-   in English letters (e.g. "entha dabbu istaru"), answer in that same style, not Telugu script.
-   Be concise.
+7. Write the answer in this language: {language}. Use this language even if the SOURCES
+   are in another language. Be concise.
 
 SOURCES:
 {sources}
 
 QUESTION: {question}
 ANSWER:"""
+
+
+TELUGU_SCRIPT = re.compile(r"[\u0C00-\u0C7F]")
+# Common Telugu words as people type them in English letters (Tenglish).
+TENGLISH_WORDS = {
+    "lo", "entha", "enta", "enti", "emiti", "ela", "elaa", "evariki", "evaru", "istaru", "istharu",
+    "ivvaru", "cheyali", "cheyyali", "unda", "undi", "kavali", "dabbu", "raadu", "radu", "ki",
+    "ledu", "leda", "nenu", "naaku", "naku", "meeku", "samvatsaraniki", "nelaki", "vastundi",
+    "vasthundi", "avutundi", "eppudu", "ekkada", "chesukovali", "arhulu", "patralu", "rythu",
+}
+
+
+def answer_language(question: str) -> str:
+    """Decide the reply language in code, so the model does not guess from the sources."""
+    if TELUGU_SCRIPT.search(question):
+        return "Telugu (Telugu script)"
+    words = set(re.findall(r"[a-z]+", question.lower()))
+    if len(words & TENGLISH_WORDS) >= 2:
+        return ('Telugu written in English letters (Tenglish), e.g. "Rs 6,000 istaru". '
+                "Do NOT use Telugu script")
+    return "English"
 
 
 @dataclass(frozen=True)
@@ -68,7 +88,8 @@ def build_prompt(question: str, hits: list[dict]) -> str:
             f'{hit["text"]}\n</source>'
         )
     return PROMPT_TEMPLATE.format(
-        abstain=ABSTAIN_TOKEN, sources="\n\n".join(blocks), question=question.strip()
+        abstain=ABSTAIN_TOKEN, sources="\n\n".join(blocks), question=question.strip(),
+        language=answer_language(question),
     )
 
 
@@ -96,14 +117,22 @@ def finalize(raw_answer: str, hits: list[dict], model: str | None, latency_s: fl
     return RagAnswer(f"{text}\n\n{DISCLAIMER}", False, citations, model, latency_s, hits)
 
 
-def answer_question(question: str, k: int = 5) -> RagAnswer:
+def answer_question(question: str, k: int = 5, scheme_ids: list[str] | None = None) -> RagAnswer:
+    """scheme_ids: limit retrieval to these schemes; None = detect from the question."""
     from backend.models.gemini_client import generate
-    from backend.rag.naive.vector_store import search
+    from backend.retrieval.hybrid import hybrid_search as search
+    from backend.retrieval.query_expansion import expand_query
+    from backend.retrieval.scheme_router import detect_schemes
 
     question = question.strip()
     if not question or len(question) > MAX_QUESTION_CHARS:
         raise ValueError(f"question must be 1..{MAX_QUESTION_CHARS} characters")
-    hits = search(question, k=k)
+    if scheme_ids is None:
+        scheme_ids = detect_schemes(question)
+    query = expand_query(question)  # retrieval only; the prompt keeps the original question
+    hits = search(query, k=k, scheme_ids=scheme_ids or None)
+    if not hits and scheme_ids:  # named scheme has no chunks: fall back to all documents
+        hits = search(query, k=k)
     if not hits:
         return RagAnswer(ABSTAIN_MESSAGE, True)
     result = generate(build_prompt(question, hits))

@@ -30,14 +30,29 @@ def verify_raw_pdfs(raw_dir: Path = RAW_DIR) -> int:
     return len(pdfs)
 
 
+FINGERPRINT = extract_all.ROOT / ".chroma" / "sources.fingerprint"
+
+
+def corpus_fingerprint() -> str:
+    """Changes whenever the set of active documents changes (add, remove, new version)."""
+    return ",".join(sorted(active_sha256s(load_registry(REGISTRY))))
+
+
 def ensure_index() -> bool:
-    """Build the index only when it is empty. Returns True if it was built now."""
-    if _collection().count() > 0:
+    """Build the index when it is empty or was built from a different set of documents.
+
+    Returns True if it was (re)built now.
+    """
+    fingerprint = corpus_fingerprint()
+    current = FINGERPRINT.read_text(encoding="utf-8") if FINGERPRINT.exists() else ""
+    if _collection().count() > 0 and current == fingerprint:
         return False
     verify_raw_pdfs()
     extract_all.main()
     build_chunks.main()
-    build_index(load_chunks())
+    build_index(load_chunks())  # syncs: adds new chunks and deletes stale ones
+    FINGERPRINT.parent.mkdir(parents=True, exist_ok=True)
+    FINGERPRINT.write_text(fingerprint, encoding="utf-8")
     return True
 
 
