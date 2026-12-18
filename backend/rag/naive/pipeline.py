@@ -117,30 +117,60 @@ def finalize(raw_answer: str, hits: list[dict], model: str | None, latency_s: fl
     return RagAnswer(f"{text}\n\n{DISCLAIMER}", False, citations, model, latency_s, hits)
 
 
+def retrieve(
+    question: str,
+    k: int = 5,
+    scheme_ids: list[str] | None = None,
+    jurisdictions: list[str] | None = None,
+    rewrite: bool = False,
+) -> list[dict]:
+    """The retrieval half of answer_question (also used by the retrieval benchmarks).
+
+    scheme_ids: limit retrieval to these schemes; None = detect from the question.
+    jurisdictions: e.g. ["central", "telangana"] from the map; ignored when a scheme is named.
+    """
+    from backend.retrieval.filters import RetrievalFilter, make_filter
+    from backend.retrieval.hybrid import hybrid_search, rrf_fuse
+    from backend.retrieval.query_expansion import expand_query
+    from backend.retrieval.query_rewriter import needs_rewrite, rewrite_query
+    from backend.retrieval.scheme_router import detect_schemes
+
+    # Retrieval only; the answer prompt keeps the user's original question.
+    queries = [question]
+    if rewrite and needs_rewrite(answer_language(question)):
+        rewritten = rewrite_query(question)
+        if rewritten:
+            queries.append(rewritten)
+    if scheme_ids is None:  # scheme names in Telugu letters are found via the rewrite
+        scheme_ids = sorted({s for q in queries for s in detect_schemes(q)})
+
+    def search(flt) -> list[dict]:
+        runs = [hybrid_search(expand_query(q), k=k, flt=flt) for q in queries]
+        if len(runs) == 1:
+            return runs[0]
+        by_id = {h["chunk_id"]: h for run in runs for h in run}
+        fused = rrf_fuse([[h["chunk_id"] for h in run] for run in runs], k)
+        return [{**by_id[cid], "score": round(score, 5)} for cid, score in fused]
+
+    hits = search(make_filter(scheme_ids, jurisdictions))
+    if not hits and (scheme_ids or jurisdictions):  # nothing indexed there: search all current documents
+        hits = search(RetrievalFilter())
+    return hits
+
+
 def answer_question(
     question: str,
     k: int = 5,
     scheme_ids: list[str] | None = None,
     jurisdictions: list[str] | None = None,
 ) -> RagAnswer:
-    """scheme_ids: limit retrieval to these schemes; None = detect from the question.
-    jurisdictions: e.g. ["central", "telangana"] from the map; ignored when a scheme is named.
-    """
+    """Retrieve official chunks, then ask the LLM to answer only from them, with citations."""
     from backend.models.gemini_client import generate
-    from backend.retrieval.filters import RetrievalFilter, make_filter
-    from backend.retrieval.hybrid import hybrid_search as search
-    from backend.retrieval.query_expansion import expand_query
-    from backend.retrieval.scheme_router import detect_schemes
 
     question = question.strip()
     if not question or len(question) > MAX_QUESTION_CHARS:
         raise ValueError(f"question must be 1..{MAX_QUESTION_CHARS} characters")
-    if scheme_ids is None:
-        scheme_ids = detect_schemes(question)
-    query = expand_query(question)  # retrieval only; the prompt keeps the original question
-    hits = search(query, k=k, flt=make_filter(scheme_ids, jurisdictions))
-    if not hits and (scheme_ids or jurisdictions):  # nothing indexed there: search all current documents
-        hits = search(query, k=k, flt=RetrievalFilter())
+    hits = retrieve(question, k, scheme_ids, jurisdictions, rewrite=True)  # extra LLM call only for non-English
     if not hits:
         return RagAnswer(ABSTAIN_MESSAGE, True)
     result = generate(build_prompt(question, hits))

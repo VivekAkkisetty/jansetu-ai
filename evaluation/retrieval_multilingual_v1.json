@@ -1,0 +1,46 @@
+{
+  "name": "retrieval_multilingual_v1",
+  "purpose": "Same 10 information needs asked in English, Tenglish and Telugu script. Retrieval-only (no LLM answer). Expected pages were checked against the chunk text on 2026-12-17.",
+  "note": "Written while building Stage 3.2, so this is a development set, not a held-out result. Correction 2026-12-18: M07 expected pages [10] -> [10, 17]; page 17 clause 3.3 also states the EWS income limit (found while checking a miss).",
+  "questions": [
+    {"id": "M01-en", "need": "M01", "lang": "en", "question": "How much money does a farmer get per year under PM-KISAN?", "expected_doc": "pm-kisan_operational-guidelines_en", "expected_pages": [1, 2]},
+    {"id": "M01-tl", "need": "M01", "lang": "tenglish", "question": "PM Kisan lo rythuki samvatsaraniki entha dabbu vastundi?", "expected_doc": "pm-kisan_operational-guidelines_en", "expected_pages": [1, 2]},
+    {"id": "M01-te", "need": "M01", "lang": "te", "question": "పీఎం కిసాన్ కింద రైతుకు సంవత్సరానికి ఎంత డబ్బు వస్తుంది?", "expected_doc": "pm-kisan_operational-guidelines_en", "expected_pages": [1, 2]},
+
+    {"id": "M02-en", "need": "M02", "lang": "en", "question": "Can a person who paid income tax get PM-KISAN?", "expected_doc": "pm-kisan_operational-guidelines_en", "expected_pages": [2, 3]},
+    {"id": "M02-tl", "need": "M02", "lang": "tenglish", "question": "income tax kattina vaallaki PM Kisan vastunda?", "expected_doc": "pm-kisan_operational-guidelines_en", "expected_pages": [2, 3]},
+    {"id": "M02-te", "need": "M02", "lang": "te", "question": "ఆదాయపు పన్ను కట్టిన వాళ్లకు పీఎం కిసాన్ వస్తుందా?", "expected_doc": "pm-kisan_operational-guidelines_en", "expected_pages": [2, 3]},
+
+    {"id": "M03-en", "need": "M03", "lang": "en", "question": "What is the eKYC fee at a CSC?", "expected_doc": "pm-kisan_ekyc-note_en", "expected_pages": [2]},
+    {"id": "M03-tl", "need": "M03", "lang": "tenglish", "question": "CSC lo eKYC cheyyadaniki entha fee?", "expected_doc": "pm-kisan_ekyc-note_en", "expected_pages": [2]},
+    {"id": "M03-te", "need": "M03", "lang": "te", "question": "సీఎస్సీ లో ఈకేవైసీ చేయడానికి ఎంత ఫీజు?", "expected_doc": "pm-kisan_ekyc-note_en", "expected_pages": [2]},
+
+    {"id": "M04-en", "need": "M04", "lang": "en", "question": "What pension do farmers get after 60 under the Kisan Maandhan scheme?", "expected_doc": "pm-kmy_operational-guidelines_en", "expected_pages": [1]},
+    {"id": "M04-tl", "need": "M04", "lang": "tenglish", "question": "Kisan Maandhan lo 60 years tarvata nelaki entha pension vastundi?", "expected_doc": "pm-kmy_operational-guidelines_en", "expected_pages": [1]},
+    {"id": "M04-te", "need": "M04", "lang": "te", "question": "కిసాన్ మాన్‌ధన్ పథకంలో 60 ఏళ్ల తర్వాత నెలకు ఎంత పెన్షన్ వస్తుంది?", "expected_doc": "pm-kmy_operational-guidelines_en", "expected_pages": [1]},
+
+    {"id": "M05-en", "need": "M05", "lang": "en", "question": "What is the entry age for the farmers pension scheme PM-KMY?", "expected_doc": "pm-kmy_operational-guidelines_en", "expected_pages": [1]},
+    {"id": "M05-tl", "need": "M05", "lang": "tenglish", "question": "PM-KMY lo join avvadaniki age entha undali?", "expected_doc": "pm-kmy_operational-guidelines_en", "expected_pages": [1]},
+    {"id": "M05-te", "need": "M05", "lang": "te", "question": "పీఎం-కేఎంవై లో చేరడానికి వయసు ఎంత ఉండాలి?", "expected_doc": "pm-kmy_operational-guidelines_en", "expected_pages": [1]},
+
+    {"id": "M06-en", "need": "M06", "lang": "en", "question": "What is the new old age pension amount in Andhra Pradesh?", "expected_doc": "ntr-bharosa-pension_go-ms-43_2024_en", "expected_pages": [1, 2]},
+    {"id": "M06-tl", "need": "M06", "lang": "tenglish", "question": "AP lo old age pension ippudu nelaki entha?", "expected_doc": "ntr-bharosa-pension_go-ms-43_2024_en", "expected_pages": [1, 2]},
+    {"id": "M06-te", "need": "M06", "lang": "te", "question": "ఆంధ్రప్రదేశ్ లో వృద్ధాప్య పింఛను ఇప్పుడు నెలకు ఎంత?", "expected_doc": "ntr-bharosa-pension_go-ms-43_2024_en", "expected_pages": [1, 2]},
+
+    {"id": "M07-en", "need": "M07", "lang": "en", "question": "What is the income limit for EWS under PMAY Urban 2.0?", "expected_doc": "pmay-u-2_scheme-guidelines_2024_en", "expected_pages": [10, 17]},
+    {"id": "M07-tl", "need": "M07", "lang": "tenglish", "question": "PMAY Urban lo EWS ki income limit entha?", "expected_doc": "pmay-u-2_scheme-guidelines_2024_en", "expected_pages": [10, 17]},
+    {"id": "M07-te", "need": "M07", "lang": "te", "question": "పట్టణ ఆవాస్ యోజన లో ఈడబ్ల్యూఎస్ కు ఆదాయ పరిమితి ఎంత?", "expected_doc": "pmay-u-2_scheme-guidelines_2024_en", "expected_pages": [10, 17]},
+
+    {"id": "M08-en", "need": "M08", "lang": "en", "question": "How much health cover per family does Ayushman Bharat give?", "expected_doc": "ab-pmjay_operational-guidelines_2018_en", "expected_pages": [9]},
+    {"id": "M08-tl", "need": "M08", "lang": "tenglish", "question": "Ayushman Bharat lo family ki entha health cover istharu?", "expected_doc": "ab-pmjay_operational-guidelines_2018_en", "expected_pages": [9]},
+    {"id": "M08-te", "need": "M08", "lang": "te", "question": "ఆయుష్మాన్ భారత్ లో కుటుంబానికి ఎంత ఆరోగ్య బీమా ఇస్తారు?", "expected_doc": "ab-pmjay_operational-guidelines_2018_en", "expected_pages": [9]},
+
+    {"id": "M09-en", "need": "M09", "lang": "en", "question": "Which farmers got the first tranche of Rythu Bharosa?", "expected_doc": "rythu-bharosa_nic-note_2025_en", "expected_pages": [1, 2]},
+    {"id": "M09-tl", "need": "M09", "lang": "tenglish", "question": "Rythu Bharosa first tranche evariki vachindi?", "expected_doc": "rythu-bharosa_nic-note_2025_en", "expected_pages": [1, 2]},
+    {"id": "M09-te", "need": "M09", "lang": "te", "question": "రైతు భరోసా మొదటి విడత ఎవరికి వచ్చింది?", "expected_doc": "rythu-bharosa_nic-note_2025_en", "expected_pages": [1, 2]},
+
+    {"id": "M10-en", "need": "M10", "lang": "en", "question": "How many soil health cards have been distributed?", "expected_doc": "soil-health-card_pib_2025_en", "expected_pages": [1]},
+    {"id": "M10-tl", "need": "M10", "lang": "tenglish", "question": "Soil health cards entha mandiki ichharu?", "expected_doc": "soil-health-card_pib_2025_en", "expected_pages": [1]},
+    {"id": "M10-te", "need": "M10", "lang": "te", "question": "ఎన్ని భూసార కార్డులు పంపిణీ చేశారు?", "expected_doc": "soil-health-card_pib_2025_en", "expected_pages": [1]}
+  ]
+}

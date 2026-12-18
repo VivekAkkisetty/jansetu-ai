@@ -1,0 +1,54 @@
+{
+  "dataset": "retrieval_multilingual_v1",
+  "mode": "rewrite",
+  "k": 5,
+  "summary": {
+    "en": {
+      "hit@5": 0.9,
+      "mrr": 0.64,
+      "n": 10
+    },
+    "tenglish": {
+      "hit@5": 0.9,
+      "mrr": 0.565,
+      "n": 10
+    },
+    "te": {
+      "hit@5": 0.7,
+      "mrr": 0.508,
+      "n": 10
+    }
+  },
+  "ranks": {
+    "M01-en": 5,
+    "M01-tl": 4,
+    "M01-te": null,
+    "M02-en": 1,
+    "M02-tl": 2,
+    "M02-te": 1,
+    "M03-en": 1,
+    "M03-tl": 1,
+    "M03-te": 4,
+    "M04-en": 2,
+    "M04-tl": 2,
+    "M04-te": 2,
+    "M05-en": 1,
+    "M05-tl": 1,
+    "M05-te": 1,
+    "M06-en": 1,
+    "M06-tl": 1,
+    "M06-te": 1,
+    "M07-en": null,
+    "M07-tl": null,
+    "M07-te": null,
+    "M08-en": 5,
+    "M08-tl": 5,
+    "M08-te": 3,
+    "M09-en": 1,
+    "M09-tl": 1,
+    "M09-te": 1,
+    "M10-en": 2,
+    "M10-tl": 5,
+    "M10-te": null
+  }
+}
